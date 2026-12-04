@@ -53,8 +53,8 @@ input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:
 input:focus,select:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 20%,transparent)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.chips input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .chips label{font-weight:500;margin:0;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
 .chips input:checked+label{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
 .chips input:focus-visible+label{outline:3px solid var(--green);outline-offset:2px}
@@ -71,6 +71,10 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .ok a{display:inline-block;margin-top:18px;color:var(--rose);font-weight:600}
 form.sent .fields{display:none}
 form.sent .ok{display:block}
+.see{font-size:15.5px}
+.see a{color:var(--rose);font-weight:600}
+nav .links{display:flex;gap:18px}
+@media(max-width:480px){nav .links{gap:14px}.hm{display:none}nav .me{white-space:nowrap}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -94,7 +98,7 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
 
 <nav><div class="wrap">
   <a class="me" href="./">Rayane Santos</a>
-  <a class="back" href="./">← Voltar ao portfólio</a>
+  <div class="links"><a class="back" href="planos.html">Planos</a><a class="back" href="./">← <span class="hm">Voltar ao </span>portfólio</a></div>
 </div></nav>
 
 <main><div class="grid">
@@ -103,10 +107,11 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
     <p class="nick">Gestão de tráfego pago com a Ray</p>
     <p>Conte um pouco sobre o seu negócio. Leva menos de 1 minuto, e eu te respondo no WhatsApp com os próximos passos.</p>
     <ul>
-      <li><b>Campanhas no Meta Ads</b> de mensagem e de formulário</li>
+      <li><b>Meta Ads e Google Ads</b> com qualquer objetivo: venda, mensagem, cadastro, visitas ao site e remarketing</li>
       <li><b>Pixel e rastreamento</b> para medir conversa, lead e venda</li>
-      <li><b>Relatório semanal</b> e consolidado no fim do mês</li>
+      <li><b>Relatório de resultados</b> com quanto custa cada contato e cada cliente novo</li>
     </ul>
+    <p class="see">Ainda não viu os planos? <a href="planos.html">Ver os planos</a></p>
   </div>
 
   <form id="orc" novalidate>
@@ -149,20 +154,30 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
         </div>
       </div>
 
+      <div class="f">
+        <span class="lg" id="lg-pl">Plano de interesse <span class="opt">(opcional)</span></span>
+        <div class="chips" role="radiogroup" aria-labelledby="lg-pl">
+          <input type="radio" name="plano" id="p1" value="Essencial"><label for="p1">Essencial</label>
+          <input type="radio" name="plano" id="p2" value="Crescimento"><label for="p2">Crescimento</label>
+          <input type="radio" name="plano" id="p3" value="Performance"><label for="p3">Performance</label>
+          <input type="radio" name="plano" id="p4" value="Ainda não sei"><label for="p4">Ainda não sei</label>
+        </div>
+      </div>
+
       <div class="f" id="f-inv">
         <span class="lg" id="lg-inv">Quanto pretende investir em anúncios por mês?</span>
         <div class="chips" role="radiogroup" aria-labelledby="lg-inv">
-          <input type="radio" name="inv" id="i1" value="Até R$ 1.000"><label for="i1">Até R$ 1.000</label>
-          <input type="radio" name="inv" id="i2" value="R$ 1.000 a R$ 3.000"><label for="i2">R$ 1.000 a R$ 3.000</label>
-          <input type="radio" name="inv" id="i3" value="R$ 3.000 a R$ 5.000"><label for="i3">R$ 3.000 a R$ 5.000</label>
-          <input type="radio" name="inv" id="i4" value="Mais de R$ 5.000"><label for="i4">Mais de R$ 5.000</label>
+          <input type="radio" name="inv" id="i1" value="R$ 1.000 a R$ 2.000"><label for="i1">R$ 1.000 a R$ 2.000</label>
+          <input type="radio" name="inv" id="i2" value="R$ 2.000 a R$ 5.000"><label for="i2">R$ 2.000 a R$ 5.000</label>
+          <input type="radio" name="inv" id="i3" value="R$ 5.000 a R$ 15.000"><label for="i3">R$ 5.000 a R$ 15.000</label>
+          <input type="radio" name="inv" id="i4" value="Mais de R$ 15.000"><label for="i4">Mais de R$ 15.000</label>
           <input type="radio" name="inv" id="i5" value="Ainda não sei"><label for="i5">Ainda não sei</label>
         </div>
         <span class="err">Escolha uma faixa (pode ser "Ainda não sei").</span>
       </div>
 
       <button type="submit">Enviar pelo WhatsApp</button>
-      <p class="fine">Seus dados vão só para mim, pelo WhatsApp.</p>
+      <p class="fine">Uso seus dados só para responder ao seu pedido de orçamento.</p>
     </div>
 
     <div class="ok" role="status">
@@ -193,7 +208,8 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
       tel:form.tel.value.trim(),
       empresa:form.empresa.value.trim(),
       segmento:form.segmento.value,
-      inv:(form.querySelector('input[name=inv]:checked')||{}).value||''
+      inv:(form.querySelector('input[name=inv]:checked')||{}).value||'',
+      plano:(form.querySelector('input[name=plano]:checked')||{}).value||'Ainda não sei'
     };
     const checks=[
       ['nome',v.nome.length>1],
@@ -208,16 +224,16 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
     if(first){first.focus();return}
 
     const msg=`Oi, Ray! Vim pelo seu portfólio e quero um orçamento de tráfego pago.\n\n`+
-      `*Nome:* ${v.nome}\n*WhatsApp:* ${v.tel}\n*Empresa:* ${v.empresa}\n*Segmento:* ${v.segmento}\n*Investimento mensal:* ${v.inv}`;
+      `*Nome:* ${v.nome}\n*WhatsApp:* ${v.tel}\n*Empresa:* ${v.empresa}\n*Segmento:* ${v.segmento}\n*Plano de interesse:* ${v.plano}\n*Investimento mensal:* ${v.inv}`;
     const url=`https://wa.me/${NUM}?text=${encodeURIComponent(msg)}`;
 
     const eventId='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
-    const lead={content_name:'Orçamento tráfego pago',content_category:v.segmento,investimento:v.inv};
+    const lead={content_name:'Orçamento tráfego pago',content_category:v.segmento,investimento:v.inv,plano:v.plano};
     if(window.fbq)fbq('track','Lead',lead,{eventID:eventId});
     if(CAPI_URL){
       const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
       try{fetch(CAPI_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({event_id:eventId,event_source_url:location.href,nome:v.nome,tel:v.tel,segmento:v.segmento,inv:v.inv,fbp:ck('_fbp'),fbc:ck('_fbc')})}).catch(()=>{})}catch(_){}
+        body:JSON.stringify({event_id:eventId,event_source_url:location.href,nome:v.nome,tel:v.tel,segmento:v.segmento,inv:v.inv,plano:v.plano,fbp:ck('_fbp'),fbc:ck('_fbc')})}).catch(()=>{})}catch(_){}
     }
 
     document.getElementById('again').href=url;
@@ -225,6 +241,8 @@ src="https://www.facebook.com/tr?id=4529509957265271&ev=PageView&noscript=1"
     const w=window.open(url,'_blank');
     if(w){try{w.opener=null}catch(_){}}else setTimeout(()=>{location.href=url},300);
   });
+  const pq=new URLSearchParams(location.search).get('plano');
+  if(pq){const r=[...form.querySelectorAll('input[name=plano]')].find(i=>i.value.toLowerCase()===pq.toLowerCase());if(r)r.checked=true}
   const clear=e=>{const f=e.target.closest('.f');if(f)f.classList.remove('bad')};
   form.addEventListener('input',clear);form.addEventListener('change',clear);
 }
